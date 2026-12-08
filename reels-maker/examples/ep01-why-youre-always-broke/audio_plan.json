@@ -1,0 +1,169 @@
+{
+ "style": "lofi",
+ "bpm": 96,
+ "progression": "minor_lofi",
+ "music_level": 0.42,
+ "duck": 0.6,
+ "music_start": "C:p1-0.25",
+ "music_end": "TOTAL",
+ "breaks": [
+  [
+   "C:w1-0.3",
+   "C:r0-0.3"
+  ]
+ ],
+ "light": [
+  [
+   "C:r0-0.3",
+   "C:c1-0.3"
+  ]
+ ],
+ "sfx": [
+  {
+   "type": "riser",
+   "at": 0,
+   "until": "C:h2+0.7",
+   "gain": 0.12
+  },
+  {
+   "type": "glide",
+   "at": "C:h2+0.35",
+   "f0": 700,
+   "f1": 90,
+   "dur": 1.1,
+   "gain": 0.13
+  },
+  {
+   "type": "impact",
+   "at": "C:h2+0.75",
+   "gain": 0.8
+  },
+  {
+   "type": "whoosh",
+   "at": "C:p1-0.25"
+  },
+  {
+   "type": "whoosh",
+   "at": "C:e1-0.25"
+  },
+  {
+   "type": "whoosh",
+   "at": "C:r0-0.25"
+  },
+  {
+   "type": "whoosh",
+   "at": "C:c1-0.25"
+  },
+  {
+   "type": "pop",
+   "at": "C:p2+0.45",
+   "gain": 0.12
+  },
+  {
+   "type": "whoosh",
+   "at": "C:p3",
+   "gain": 0.08,
+   "d": 0.6
+  },
+  {
+   "type": "ticks",
+   "at": "SUB:e2",
+   "n": 14,
+   "step": 0.08
+  },
+  {
+   "type": "ding",
+   "at": "C:e3+0.55",
+   "gain": 0.09
+  },
+  {
+   "type": "lose",
+   "at": "SUB:x1"
+  },
+  {
+   "type": "lose",
+   "at": "SUB:x2"
+  },
+  {
+   "type": "lose",
+   "at": "SUB:x3"
+  },
+  {
+   "type": "lose",
+   "at": "SUB:x4"
+  },
+  {
+   "type": "ticks",
+   "at": "C:t1+0.3",
+   "n": 17,
+   "step": 0.08,
+   "gain": 0.045
+  },
+  {
+   "type": "ding",
+   "at": "C:t2+0.5",
+   "gain": 0.06,
+   "notes": [
+    79,
+    83
+   ]
+  },
+  {
+   "type": "impact",
+   "at": "C:t3+0.15",
+   "gain": 0.55
+  },
+  {
+   "type": "pop",
+   "at": "C:w2+0.9",
+   "every": 0.18,
+   "until": "C:w2+1.6",
+   "gain": 0.07
+  },
+  {
+   "type": "whoosh",
+   "at": "C:r1",
+   "gain": 0.08
+  },
+  {
+   "type": "whoosh",
+   "at": "C:r2",
+   "gain": 0.08
+  },
+  {
+   "type": "whoosh",
+   "at": "C:r3",
+   "gain": 0.08
+  },
+  {
+   "type": "glide",
+   "at": "C:r3+1.6",
+   "f0": 300,
+   "f1": 900,
+   "dur": 1.0,
+   "gain": 0.06
+  },
+  {
+   "type": "ding",
+   "at": "SUB:r3+0.05",
+   "gain": 0.05,
+   "notes": [
+    81,
+    88
+   ]
+  },
+  {
+   "type": "click",
+   "at": "C:c3+2.0"
+  },
+  {
+   "type": "ding",
+   "at": "C:c3+2.1",
+   "gain": 0.08,
+   "notes": [
+    84,
+    91
+   ]
+  }
+ ]
+}

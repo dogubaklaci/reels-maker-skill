@@ -1,0 +1,124 @@
+[
+ {
+  "id": "h1",
+  "text": "You got a raise.",
+  "gap": 0.15,
+  "length": 0.92
+ },
+ {
+  "id": "h2",
+  "text": "So why are you still broke?",
+  "gap": 0.25,
+  "length": 0.92
+ },
+ {
+  "id": "p1",
+  "text": "It's probably not your salary.",
+  "gap": 0.6
+ },
+ {
+  "id": "p2",
+  "text": "It's lifestyle inflation.",
+  "gap": 0.3
+ },
+ {
+  "id": "p3",
+  "text": "You earn more, so you quietly spend more.",
+  "gap": 0.25
+ },
+ {
+  "id": "e1",
+  "text": "Meet Alex.",
+  "gap": 0.7
+ },
+ {
+  "id": "e2",
+  "text": "Alex went from fifty thousand, | to sixty-five thousand dollars a year.",
+  "gap": 0.25
+ },
+ {
+  "id": "e3",
+  "text": "That's roughly nine hundred dollars more a month, after tax.",
+  "gap": 0.25
+ },
+ {
+  "id": "x1",
+  "text": "Then came a nicer apartment. | Plus four hundred.",
+  "gap": 0.45
+ },
+ {
+  "id": "x2",
+  "text": "A car payment. | Plus three fifty.",
+  "gap": 0.3
+ },
+ {
+  "id": "x3",
+  "text": "More takeout. | Plus one fifty.",
+  "gap": 0.3
+ },
+ {
+  "id": "x4",
+  "text": "A few more subscriptions. | Plus sixty.",
+  "gap": 0.3
+ },
+ {
+  "id": "t1",
+  "text": "That's nine hundred and sixty dollars a month.",
+  "gap": 0.55
+ },
+ {
+  "id": "t2",
+  "text": "Alex earns fifteen thousand more,",
+  "gap": 0.35
+ },
+ {
+  "id": "t3",
+  "text": "and saves less than before.",
+  "gap": 0.35
+ },
+ {
+  "id": "w1",
+  "text": "No single upgrade felt like a big decision.",
+  "gap": 0.75
+ },
+ {
+  "id": "w2",
+  "text": "But each one became a permanent bill.",
+  "gap": 0.3
+ },
+ {
+  "id": "r0",
+  "text": "So before your next upgrade, ask yourself.",
+  "gap": 0.75
+ },
+ {
+  "id": "r1",
+  "text": "Is this a one-time treat, | or a new monthly bill?",
+  "gap": 0.45
+ },
+ {
+  "id": "r2",
+  "text": "Would I still want it, if nobody saw it?",
+  "gap": 0.55
+ },
+ {
+  "id": "r3",
+  "text": "And when your next raise comes, save at least half of it automatically, | before you get used to it.",
+  "gap": 0.55
+ },
+ {
+  "id": "c1",
+  "text": "Your income isn't the problem.",
+  "gap": 0.75
+ },
+ {
+  "id": "c2",
+  "text": "Your baseline is.",
+  "gap": 0.35
+ },
+ {
+  "id": "c3",
+  "text": "Follow, for the money lessons nobody taught us.",
+  "gap": 0.6
+ }
+]

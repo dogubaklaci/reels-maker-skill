@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>REEL TITLE</title>
+<!-- FONTS: pick per reel (see references/looks.md). Only @fontsource via this CDN pattern; build_html.py swaps in local copies for rendering. -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-serif@5/400.css">
+<style>
+  /* ===== THEME — design a new one for every reel (references/looks.md) ===== */
+  :root{
+    --bg:#f1ece2; --ink:#1d1b18; --mute:#7a7268; --card:#ffffff; --line:#e0d8ca;
+    --accent:#ff5b2e; --accent2:#2f54ff;
+    --head:"Instrument Serif",Georgia,serif; --body:"Space Grotesk","Helvetica Neue",Arial,sans-serif;
+    --headW:400; --headTrack:-.02em;
+  }
+  html,body{margin:0;height:100%;background:#000;overflow:hidden}
+  body{display:flex;align-items:center;justify-content:center}
+  #stage{position:relative;flex:none;width:1080px;height:1920px;overflow:hidden;color:var(--ink);background:var(--bg);
+    font-family:var(--body);font-variant-numeric:tabular-nums}
+  .abs{position:absolute}
+  .scene{position:absolute;inset:0;visibility:hidden}
+  .w{display:inline-block;opacity:0;will-change:transform}
+  .h{font-family:var(--head);font-weight:var(--headW);letter-spacing:var(--headTrack);line-height:1.0}
+  .acc{color:var(--accent)} .acc2{color:var(--accent2)} .mute{color:var(--mute)}
+  .card{background:var(--card);border:2px solid var(--line);border-radius:36px}
+  /* SAFE ZONE: key content inside x 60–1020, y 280–1560 (platform UI covers the rest) */
+
+  /* optional series bar — delete if the reel doesn't need one */
+  .bar{position:absolute;top:118px;left:70px;right:70px;display:flex;justify-content:space-between;font-weight:700;font-size:28px;letter-spacing:.2em;color:var(--mute);z-index:5}
+
+  /* ===== EXAMPLE SCENES (replace freely) ===== */
+  #hookA{top:380px;left:70px;right:70px;font-size:150px}
+  #hookB{top:900px;left:70px;right:70px;font-size:120px;font-family:var(--body);font-weight:700;letter-spacing:-.04em;color:var(--accent)}
+  #blob{left:640px;top:1180px;width:520px;height:520px;border-radius:50%;background:var(--accent);opacity:0}
+  #st{top:520px;left:70px;right:70px;font-size:150px}
+  #st .hlbox{position:relative;display:inline-block}
+  #st .hlbg{position:absolute;left:-12px;right:-12px;top:22%;bottom:4%;background:var(--accent);border-radius:12px;transform:scaleX(0);transform-origin:left;z-index:0}
+  #st .hlbox .w{position:relative;z-index:1}
+  #ring{left:190px;top:420px;width:700px;height:700px}
+  #clock{top:640px;left:0;right:0;text-align:center;font-weight:700;font-size:170px;letter-spacing:-.04em}
+  #task{top:1200px;left:70px;right:70px;text-align:center;font-size:96px}
+  #c1{top:520px;left:70px;right:70px;font-size:160px;text-align:center}
+  #fol{left:110px;right:110px;top:1060px;height:170px;opacity:0}
+  #fol .hd{position:absolute;left:50px;top:52px;font-weight:700;font-size:50px}
+  #btn{position:absolute;right:30px;top:40px;width:230px;height:90px;border-radius:45px;background:var(--ink);color:var(--bg);font-weight:700;font-size:38px;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
+  #tap{position:absolute;right:115px;top:85px;width:20px;height:20px;margin:-10px;border-radius:50%;background:rgba(127,127,127,.6);opacity:0}
+  #grain{position:absolute;inset:-300px;opacity:.06;mix-blend-mode:multiply;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="bar"><span>SERIES NAME</span><span>01</span></div>
+
+  <div class="scene" id="sHook"><div class="abs" id="blob"></div><div class="abs h" id="hookA"></div><div class="abs" id="hookB"></div></div>
+  <div class="scene" id="sStatement"><div class="abs h" id="st"></div></div>
+  <div class="scene" id="sTimer">
+    <svg class="abs" id="ring" viewBox="0 0 700 700"><circle cx="350" cy="350" r="320" fill="none" stroke="var(--line)" stroke-width="36"/>
+      <circle id="arc" cx="350" cy="350" r="320" fill="none" stroke="var(--accent2)" stroke-width="36" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" transform="rotate(-90 350 350)"/></svg>
+    <div class="abs" id="clock">00:00</div>
+    <div class="abs h" id="task"></div>
+  </div>
+  <div class="scene" id="sCta"><div class="abs h" id="c1"></div>
+    <div class="abs card" id="fol"><div class="hd">@yourhandle</div><div id="btn">Follow</div><div id="tap"></div></div></div>
+
+  <div id="grain"></div>
+</div>
+
+<script>
+/* ================= ENGINE (keep) =================
+   Everything on screen is a pure function of t (seconds). No CSS animations, no timers.
+   TL comes from cues.json (voice.py):  C(id)=line start, END(id)=line end, SUB(id,n)=n-th " | " split inside a line.
+   Preview loops in a browser; ?t=12.5 freezes a frame; window.renderAt(t) is what the renderer calls per frame. */
+const TL=__CUES__;
+const C=k=>TL.cue[k][0], END=k=>TL.cue[k][1], SUB=(k,n=0)=>TL.sub[k][n];
+const W=1080,H=1920,DURATION=TL.total;
+const stage=document.getElementById('stage');
+function fit(){stage.style.transform=`scale(${Math.min(innerWidth/W,innerHeight/H)})`}
+addEventListener('resize',fit);fit();
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const prog=(t,s,d)=>clamp((t-s)/d);
+const lerp=(a,b,p)=>a+(b-a)*p;
+const E={out:x=>1-Math.pow(1-x,3),inOut:x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,
+  back:x=>{const c1=2,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)}};
+const money=(n,d=0)=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+function show(el,a){el.style.opacity=a;el.style.visibility=a>0?'visible':'hidden'}
+function up(el,p,d=40){el.style.opacity=p;el.style.transform=`translateY(${(1-p)*d}px)`}
+function pop(el,p){el.style.opacity=clamp(p*2);el.style.transform=`scale(${.6+.4*E.back(p)})`}
+function pw(t,keys){if(t<=keys[0][0])return keys[0].slice(1);for(let i=0;i<keys.length-1;i++){const a=keys[i],b=keys[i+1];
+  if(t<b[0]){const p=(t-a[0])/(b[0]-a[0]);return a.slice(1).map((v,j)=>lerp(v,b[j+1],p))}}return keys.at(-1).slice(1)}
+/* words(el,"text with *accent words*",t0,stagger,accentClass,style) — style: 'pop' | 'rise' | 'fade' | 'slam' */
+const WORDS=[];
+function words(el,text,t0,stag=.09,cls='acc',style='pop'){let open=false;const toks=text.split(' ');
+  toks.forEach((tok,i)=>{let h=open;if(tok.startsWith('*')){tok=tok.slice(1);h=true;open=true}if(tok.includes('*')){tok=tok.replace('*','');open=false}
+    const s=document.createElement('span');s.className='w'+(h?' '+cls:'');s.textContent=tok;el.appendChild(s);if(i<toks.length-1)el.appendChild(document.createTextNode(' '));
+    WORDS.push({el:s,t:t0+i*stag,style})});return el}
+function wordRender(t){WORDS.forEach(w=>{const p=prog(t,w.t,w.style==='fade'?.6:.35),s=w.el.style;s.opacity=clamp(p*3);
+  if(w.style==='pop')s.transform=`translateY(${(1-E.back(p))*60}px) scale(${.9+.1*E.out(p)})`;
+  else if(w.style==='rise'){s.transform=`translateY(${(1-E.out(p))*80}px)`;s.filter=p<1?`blur(${(1-p)*10}px)`:'none'}
+  else if(w.style==='slam')s.transform=`scale(${1+1.2*(1-E.out(p))})`;
+  else s.transform='none'})}
+/* SCENES=[[id,start,end],…]; transition: 'slide' | 'fade' | 'zoom' | 'cut' */
+let SCENES=[],TRANSITION='slide';
+function sceneRender(t){SCENES.forEach(([id,s,e],i)=>{const el=$(id);if(t<s||t>=e){show(el,0);return}
+  if(TRANSITION==='cut'){show(el,1);return}
+  const pin=i===0?1:E.out(prog(t,s,.3)),pout=i===SCENES.length-1?0:E.inOut(prog(t,e-.28,.28));show(el,Math.min(pin,1-pout));
+  el.style.transform=TRANSITION==='slide'?`translateY(${(1-pin)*90-pout*90}px)`:TRANSITION==='zoom'?`scale(${1.08-.08*pin+.06*pout})`:'none'})}
+$('grain').style.backgroundImage='url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>')+'")';
+
+/* ================= BUILD (per reel) ================= */
+TRANSITION='zoom';
+SCENES=[['sHook',0,C('p1')-.25],['sStatement',C('p1')-.25,C('n1')-.3],['sTimer',C('n1')-.3,C('c1')-.3],['sCta',C('c1')-.3,DURATION]];
+words($('hookA'),'Stop trying to be *productive.*',C('h1'),.1,'acc','rise');
+words($('hookB'),'Seriously.',SUB('h1'),.1,'','slam');
+const st=$('st');words(st,'Productivity is a',C('p1'),.08,'acc','rise');st.appendChild(document.createTextNode(' '));
+const box=document.createElement('span');box.className='hlbox';box.innerHTML='<span class="hlbg" id="hlbg"></span>';st.appendChild(box);
+words(box,'result,',C('p1')+.5,.1,'','rise');st.appendChild(document.createTextNode(' '));words(st,'not a goal.',C('p1')+.8,.1,'acc','rise');
+words($('task'),'One task. *Nothing else.*',C('n1')+.3,.1,'acc2','rise');
+words($('c1'),'Try it *today.*',C('c1'),.12,'acc','pop');
+
+/* ================= RENDER (per reel) ================= */
+function render(t){
+  sceneRender(t);wordRender(t);
+  {const p=E.back(prog(t,C('h1')+.2,.6));$('blob').style.opacity=clamp(p);$('blob').style.transform=`scale(${p}) translate(${Math.sin(t)*20}px,${Math.cos(t*.8)*20}px)`}
+  $('hlbg').style.transform=`scaleX(${E.out(prog(t,C('p1')+.65,.45))})`;
+  {const k=E.inOut(prog(t,SUB('n1'),1.6));$('arc').setAttribute('stroke-dashoffset',1-k);
+   const s=Math.round(25*60*k);$('clock').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');up($('clock'),prog(t,C('n1'),.4),30)}
+  up($('fol'),E.out(prog(t,C('c1')+.6,.45)),60);
+  {const tt=C('c1')+1.8,tp=prog(t,tt,.5),on=t>=tt+.08;$('tap').style.opacity=t>=tt?1-tp:0;$('tap').style.transform=`scale(${1+tp*9})`;
+   $('btn').textContent=on?'Following':'Follow';$('btn').style.background=on?'transparent':'var(--ink)';$('btn').style.color=on?'var(--ink)':'var(--bg)';$('btn').style.border=on?'3px solid var(--ink)':'none'}
+  {const g=Math.floor(t*12);$('grain').style.transform=`translate(${(g*73)%300-150}px,${(g*151)%300-150}px)`}
+}
+
+window.DURATION=DURATION;window.renderAt=render;
+const q=new URLSearchParams(location.search);
+if(q.has('t'))render(parseFloat(q.get('t')));
+else{let t0=null;const loop=now=>{if(t0===null)t0=now;render(((now-t0)/1000)%DURATION);requestAnimationFrame(loop)};requestAnimationFrame(loop)}
+</script>
+</body>
+</html>

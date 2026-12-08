@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nusret Mayın Gemisi · Reels</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/playfair-display@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/playfair-display@5/800.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/700.css">
+<style>
+  :root{--gold:#e8c37a;--gold2:#b8893f;--ink:#f3ede2;--red:#e30a17}
+  html,body{margin:0;height:100%;background:#000;overflow:hidden}
+  body{display:flex;align-items:center;justify-content:center}
+  #stage{position:relative;flex:none;width:1080px;height:1920px;overflow:hidden;color:var(--ink);
+    background:radial-gradient(ellipse at 50% 35%,#12283a 0%,#08121c 55%,#04080d 100%);
+    font-family:"Playfair Display",Georgia,"Times New Roman",serif}
+  .scene,#map{position:absolute;left:0;top:0;width:1080px;height:1920px;visibility:hidden}
+  #map{transform-origin:0 0}
+  #map svg{position:absolute;left:-600px;top:-800px}
+  .full{position:absolute;inset:0}
+  .shade{position:absolute;left:0;right:0;top:0;height:820px;background:linear-gradient(180deg,rgba(4,8,13,.96) 0%,rgba(4,8,13,.85) 55%,rgba(4,8,13,0) 100%)}
+
+  /* captions */
+  .cap{position:absolute;top:190px;left:90px;right:90px;font-weight:600;font-size:62px;line-height:1.28;text-shadow:0 4px 24px rgba(0,0,0,.6)}
+  .cap.sm{font-size:55px}
+  .cap.center{text-align:center}
+  .cap .w{display:inline-block;opacity:0}
+  .cap .hl{color:var(--gold)}
+
+  /* scene 1 */
+  .dusk{background:linear-gradient(180deg,#060b12 0%,#0d1a26 40%,#3a2a2a 56%,#7a4f34 64%,#0b1824 64.2%,#08121b 100%)}
+  .ws{position:absolute;color:#141e28}
+  .nus{position:absolute;color:#07090c}
+  .refl{transform:scaleY(-1);opacity:.22;filter:blur(3px)}
+
+  /* scene 2 */
+  .yil{position:absolute;top:640px;width:100%;text-align:center;font-family:Inter,Arial,sans-serif;font-weight:500;font-size:48px;letter-spacing:.6em;color:#a89f8f;opacity:0}
+  .year{position:absolute;top:730px;width:100%;display:flex;justify-content:center;font-weight:800;font-size:290px;line-height:1}
+  .year span{display:inline-block;opacity:0;background:linear-gradient(180deg,#f6dfa6 0%,#e8c37a 45%,#9c7032 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .rule{position:absolute;top:1250px;left:240px;right:240px;height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent);transform:scaleX(0)}
+
+  /* scene 4 */
+  .rays{position:absolute;left:-260px;top:-60px;width:1600px;height:1600px;opacity:0;
+    background:repeating-conic-gradient(from 0deg,rgba(232,195,122,.16) 0deg 6deg,transparent 6deg 18deg);
+    -webkit-mask:radial-gradient(circle,#000 0%,transparent 62%);mask:radial-gradient(circle,#000 0%,transparent 62%)}
+  .title{position:absolute;top:640px;width:100%;text-align:center;font-weight:800;font-size:196px;letter-spacing:.02em;line-height:1}
+  .title span{display:inline-block;opacity:0;background:linear-gradient(180deg,#fbe8b8 0%,#e8c37a 50%,#a2762f 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .title.shine{background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.95) 50%,transparent 60%);background-size:300% 100%;
+    -webkit-background-clip:text;background-clip:text;color:transparent;opacity:0}
+  .subtitle{position:absolute;top:880px;width:100%;text-align:center;font-family:Inter,Arial,sans-serif;font-weight:700;font-size:54px;letter-spacing:.38em;color:var(--ink);opacity:0}
+  .sea{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(180deg,#0d1d2a 0%,#060d14 100%)}
+
+  /* scene 5 / 7 overlays */
+  .counter{position:absolute;left:290px;right:290px;top:1590px;padding:26px 0 34px;border-radius:36px;text-align:center;background:rgba(4,8,13,.82);border:2px solid rgba(232,195,122,.45);opacity:0}
+  .counter .n{font-weight:800;font-size:150px;line-height:1;color:var(--gold)}
+  .counter .l{font-family:Inter,Arial,sans-serif;font-weight:700;font-size:38px;letter-spacing:.4em;margin-top:6px}
+  .stamp{position:absolute;left:0;right:0;top:1660px;text-align:center;opacity:0}
+  .stamp b{display:inline-block;padding:18px 44px;border:5px solid var(--red);border-radius:14px;background:rgba(4,8,13,.75);
+    font-family:Inter,Arial,sans-serif;font-weight:700;font-size:64px;letter-spacing:.18em;color:#fff}
+
+  /* scene 6 */
+  .mine{position:absolute;left:290px;top:880px;width:500px;height:500px}
+  .glow{position:absolute;left:40px;top:630px;width:1000px;height:1000px;border-radius:50%;background:radial-gradient(circle,rgba(227,10,23,.55) 0%,rgba(227,10,23,0) 65%)}
+
+  /* scene 8 */
+  .dawn{background:linear-gradient(180deg,#0a1520 0%,#2a2a33 35%,#7a5440 56%,#d9974f 63%,#3a3028 63.2%,#0e1a24 80%,#070d13 100%)}
+  .sun{position:absolute;left:390px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,#fff2c9 0%,#ffd27a 45%,rgba(255,180,90,0) 72%)}
+  .seaDawn{position:absolute;left:0;right:0;top:1214px;bottom:0;background:linear-gradient(180deg,#3a3028 0%,#0e1a24 40%,#070d13 100%)}
+  .path{position:absolute;left:470px;width:140px;top:1214px;height:500px;background:linear-gradient(180deg,rgba(255,210,122,.55),rgba(255,210,122,0));filter:blur(14px)}
+
+  /* scene 9-11 */
+  .heart{position:absolute;left:-60px;top:360px;width:1200px;height:1200px;border-radius:50%;background:radial-gradient(circle,rgba(227,10,23,.5) 0%,rgba(227,10,23,0) 60%)}
+  .big{position:absolute;left:80px;right:80px;text-align:center;font-weight:600;line-height:1.25}
+  .big .w{display:inline-block;opacity:0}
+  .big .hl{color:var(--gold)}
+  .line{position:absolute;width:100%;text-align:center;font-weight:600;font-size:112px;opacity:0}
+  .flagwrap{position:absolute;left:110px;top:330px;width:900px;height:600px;opacity:0}
+  .strip{position:absolute;top:0;height:600px;background-size:900px 600px;background-repeat:no-repeat}
+  .pole{position:absolute;left:84px;top:300px;width:16px;height:1500px;border-radius:8px;background:linear-gradient(90deg,#8a6a35,#f2d79c,#8a6a35);opacity:0}
+  .final{position:absolute;width:100%;text-align:center;font-weight:800;font-size:150px;line-height:1;opacity:0}
+
+  #grain{position:absolute;inset:-300px;opacity:.13;mix-blend-mode:overlay;pointer-events:none}
+  #vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(0,0,0,.7) 100%)}
+</style>
+</head>
+<body>
+<div id="stage">
+  <!-- reusable silhouettes -->
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <symbol id="warship" viewBox="0 0 800 200">
+        <g fill="currentColor" stroke="currentColor">
+          <path stroke="none" d="M0,150 L780,140 L800,128 L770,186 L45,186 Q15,176 0,150 Z"/>
+          <rect stroke="none" x="250" y="95" width="260" height="50"/>
+          <rect stroke="none" x="300" y="70" width="120" height="30"/>
+          <rect stroke="none" x="320" y="28" width="34" height="47"/>
+          <rect stroke="none" x="382" y="34" width="34" height="41"/>
+          <rect stroke="none" x="560" y="116" width="72" height="28" rx="6"/>
+          <rect stroke="none" x="628" y="123" width="92" height="7"/>
+          <rect stroke="none" x="118" y="116" width="72" height="28" rx="6"/>
+          <rect stroke="none" x="42" y="123" width="82" height="7"/>
+          <rect stroke="none" x="480" y="0" width="7" height="100"/>
+          <rect stroke="none" x="220" y="10" width="7" height="90"/>
+          <rect stroke="none" x="468" y="22" width="30" height="11"/>
+          <line x1="483" y1="2" x2="792" y2="134" stroke-width="2.5"/>
+          <line x1="223" y1="12" x2="10" y2="148" stroke-width="2.5"/>
+        </g>
+      </symbol>
+      <symbol id="nusret" viewBox="0 0 400 120">
+        <g fill="currentColor" stroke="currentColor">
+          <path stroke="none" d="M0,80 L385,72 L400,63 L378,111 L28,111 Q8,103 0,80 Z"/>
+          <rect stroke="none" x="140" y="58" width="122" height="22"/>
+          <rect stroke="none" x="262" y="44" width="50" height="36"/>
+          <rect stroke="none" x="257" y="39" width="60" height="7"/>
+          <rect stroke="none" x="190" y="14" width="26" height="46"/>
+          <rect stroke="none" x="100" y="0" width="4" height="80"/>
+          <rect stroke="none" x="330" y="6" width="4" height="68"/>
+          <circle stroke="none" cx="38" cy="70" r="9"/><circle stroke="none" cx="60" cy="70" r="9"/><circle stroke="none" cx="82" cy="70" r="9"/>
+          <line x1="102" y1="2" x2="4" y2="79" stroke-width="1.6"/>
+          <line x1="332" y1="8" x2="396" y2="66" stroke-width="1.6"/>
+          <line x1="102" y1="5" x2="332" y2="10" stroke-width="1.2"/>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- MAP (scenes 3, 5, 7) -->
+  <div id="map"><svg id="mapsvg" width="2280" height="3200" viewBox="-600 -800 2280 3200"></svg></div>
+
+  <!-- 1 -->
+  <div class="scene" id="s1">
+    <div class="full dusk"></div>
+    <svg class="ws" id="w0" viewBox="0 0 800 200" style="left:180px;top:1048px;width:760px"><use href="#warship"/></svg>
+    <svg class="ws" id="w1" viewBox="0 0 800 200" style="left:-120px;top:1092px;width:560px;color:#18232e"><use href="#warship"/></svg>
+    <svg class="ws" id="w2" viewBox="0 0 800 200" style="left:640px;top:1122px;width:440px;color:#1b2631"><use href="#warship"/></svg>
+    <div class="full" style="top:1232px;background:linear-gradient(180deg,#0b1824 0%,#08121b 100%)"></div>
+    <div id="n1wrap" style="position:absolute;left:250px;top:1300px;width:580px;opacity:0">
+      <svg class="nus" viewBox="0 0 400 120" style="position:relative;width:580px;color:#06080b;filter:drop-shadow(0 0 22px rgba(232,195,122,.55))"><use href="#nusret"/></svg>
+      <svg class="nus refl" viewBox="0 0 400 120" style="position:relative;display:block;width:580px;margin-top:-14px;color:#3a3226"><use href="#nusret"/></svg>
+    </div>
+    <div class="shade"></div>
+  </div>
+
+  <!-- 2 -->
+  <div class="scene" id="s2">
+    <div class="yil" id="yil">YIL</div>
+    <div class="year" id="year"></div>
+    <div class="rule" id="rule"></div>
+  </div>
+
+  <!-- 3 (map) -->
+  <div class="scene" id="s3"><div class="shade"></div></div>
+
+  <!-- 4 -->
+  <div class="scene" id="s4">
+    <div class="rays" id="rays"></div>
+    <div class="sea" style="top:1440px"></div>
+    <div class="title" id="title"></div>
+    <div class="title shine" id="shine">NUSRET</div>
+    <div class="subtitle" id="subtitle">MAYIN GEMİSİ!</div>
+    <svg class="nus" id="n4" viewBox="0 0 400 120" style="left:80px;top:1160px;width:920px;color:#05070a;filter:drop-shadow(0 0 30px rgba(232,195,122,.45))"><use href="#nusret"/></svg>
+    <div class="shade" style="height:600px"></div>
+  </div>
+
+  <!-- 5 (map) -->
+  <div class="scene" id="s5">
+    <div class="shade"></div>
+    <div class="counter" id="counter"><div class="n" id="cnum">0</div><div class="l">MAYIN</div></div>
+  </div>
+
+  <!-- 6 -->
+  <div class="scene" id="s6">
+    <div class="glow" id="glow"></div>
+    <svg class="mine" id="mine" viewBox="-110 -110 220 220">
+      <defs><radialGradient id="metal" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#5b6672"/><stop offset=".55" stop-color="#1d242c"/><stop offset="1" stop-color="#07090c"/></radialGradient></defs>
+      <g id="horns"></g>
+      <circle r="66" fill="url(#metal)" stroke="#000" stroke-width="2"/>
+      <path d="M-66,0 A66,22 0 0 0 66,0" fill="none" stroke="#000" stroke-opacity=".6" stroke-width="3"/>
+      <circle cx="-22" cy="-26" r="14" fill="#fff" opacity=".12"/>
+    </svg>
+  </div>
+
+  <!-- 7 (map) -->
+  <div class="scene" id="s7">
+    <div class="shade"></div>
+    <div class="stamp" id="stamp"><b>18 MART 1915</b></div>
+  </div>
+
+  <!-- 8 -->
+  <div class="scene" id="s8">
+    <div class="full dawn"></div>
+    <div class="sun" id="sun"></div>
+    <div class="seaDawn"></div>
+    <div class="path"></div>
+    <div id="n8" style="position:absolute;left:220px;top:1012px;width:640px">
+      <svg class="nus" viewBox="0 0 400 120" style="position:relative;width:640px;color:#06080b"><use href="#nusret"/></svg>
+      <svg class="nus refl" viewBox="0 0 400 120" style="position:relative;display:block;width:640px;margin-top:-18px;color:#2a2018"><use href="#nusret"/></svg>
+    </div>
+    <div class="shade"></div>
+  </div>
+
+  <!-- 9 -->
+  <div class="scene" id="s9"><div class="heart" id="heart"></div></div>
+
+  <!-- 10 -->
+  <div class="scene" id="s10">
+    <div class="line" id="u1" style="top:760px">Unutmadık,</div>
+    <div class="line" id="u2" style="top:910px;color:var(--gold)">unutmayacağız…</div>
+  </div>
+
+  <!-- 11 -->
+  <div class="scene" id="s11">
+    <div class="pole" id="pole"></div>
+    <div class="flagwrap" id="flag"></div>
+    <div class="final" id="f1" style="top:1150px">Çanakkale</div>
+    <div class="final" id="f2" style="top:1320px;color:var(--red);text-shadow:0 0 40px rgba(227,10,23,.35)">geçilmez!</div>
+  </div>
+
+  <div id="grain"></div>
+  <div id="vignette"></div>
+</div>
+
+<script>
+/* Time-driven: everything on screen is a function of t (seconds).
+   Preview plays in a loop. ?t=12.5 freezes a frame; window.renderAt(t) for frame-by-frame capture. */
+const W=1080,H=1920,DURATION=68;
+const stage=document.getElementById('stage');
+function fit(){stage.style.transform=`scale(${Math.min(innerWidth/W,innerHeight/H)})`}
+addEventListener('resize',fit);fit();
+const $=id=>document.getElementById(id);
+const NS='http://www.w3.org/2000/svg';
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const prog=(t,s,d)=>clamp((t-s)/d);
+const lerp=(a,b,p)=>a+(b-a)*p;
+const E={out:x=>1-Math.pow(1-x,3),
+  inOut:x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,
+  back:x=>{const c1=1.7,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)}};
+function sceneAlpha(t,s,e,fi=.6,fo=.6){if(t<s||t>=e)return 0;return Math.min(prog(t,s,fi),1-prog(t,e-fo,fo))}
+function show(el,a){el.style.opacity=a;el.style.visibility=a>0?'visible':'hidden'}
+function up(el,p,d=50){el.style.opacity=p;el.style.transform=`translateY(${(1-p)*d}px)`}
+function svgEl(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
+
+/* ---------- captions: *...* marks gold words ---------- */
+const CAPS=[];
+function caption(parent,text,start,dur,cls='',el=null){
+  el=el||document.createElement('div');if(!el.className)el.className='cap '+cls;parent.appendChild(el);
+  const toks=text.split(' '),ws=[];let open=false;
+  toks.forEach((tok,i)=>{
+    let h=open;
+    if(tok.startsWith('*')){tok=tok.slice(1);h=true;open=true}
+    if(tok.includes('*')){tok=tok.replace('*','');open=false}
+    const s=document.createElement('span');s.className='w'+(h?' hl':'');s.textContent=tok;el.appendChild(s);
+    if(i<toks.length-1)el.appendChild(document.createTextNode(' '));
+    ws.push({el:s,t:start+dur*i/Math.max(1,toks.length-1),text:tok});
+  });
+  const c={el,ws};CAPS.push(c);return c;
+}
+function capRender(t){CAPS.forEach(c=>c.ws.forEach(w=>{
+  const p=prog(t,w.t,.55),o=E.out(p);
+  w.el.style.opacity=clamp(p*2.2);
+  w.el.style.transform=`translateY(${(1-o)*34}px)`+(w.extra?w.extra(t):'');
+  w.el.style.filter=o<1?`blur(${(1-o)*8}px)`:'none';
+}))}
+
+caption($('s1'),'Bazen bir savaşın kaderini değiştirmek için koca bir ordu değil, *küçücük bir gemi* yeterlidir…',0.5,3.2);
+caption($('s3'),'*Çanakkale Boğazı’nı* geçerek İstanbul’a ulaşmak isteyen düşman donanmasına karşı büyük bir mücadele veriliyordu.',10.4,3.2,'sm');
+caption($('s4'),'İşte tam bu sırada, tarihe adını *altın harflerle* yazdıracak bir gemi sahneye çıktı:',17.9,2.3,'sm');
+caption($('s5'),'18 Mart öncesinde, *Yüzbaşı Hakkı Bey* ve mürettebatının büyük bir cesaretle yürüttüğü operasyonla, *Karanlık Liman’a* *26 mayın* döşendi.',24.9,3.1,'sm');
+const cap6=caption($('s6'),'Bu mayınlar, düşman donanmasının hesaplarını *altüst* etti.',33.3,1.6,'center');
+cap6.el.style.top='330px';cap6.el.style.fontSize='74px';
+cap6.ws.find(w=>w.text==='altüst').extra=t=>` rotate(${E.back(prog(t,35.2,.9))*360}deg)`;
+caption($('s7'),'18 Mart 1915’te düşman gemileri Çanakkale Boğazı’nı geçmeye çalışırken mayınlara çarptı ve ağır kayıplar vererek *geri çekilmek* zorunda kaldı.',37.4,3.0,'sm');
+const cap8a=caption($('s8'),'*Nusret,* sadece mayın taşıyan bir gemi değildi…',45.4,1.8);
+const cap8b=caption($('s8'),'O, *inancın,* *cesaretin* ve *vatan sevgisinin* sembolü oldu.',48.4,1.9);
+const big9=document.createElement('div');big9.className='big';big9.style.top='560px';big9.style.fontSize='90px';
+caption($('s9'),'Bazen tarihin akışını değiştirenler en büyük gemiler değil, *en büyük yüreğe* sahip olanlardır.',52.9,3.0,'',big9);
+
+/* ---------- scene 2: 1915 ---------- */
+const yearDigits=[...'1915…'].map(c=>{const s=document.createElement('span');s.textContent=c;$('year').appendChild(s);return s});
+
+/* ---------- scene 4: NUSRET letters ---------- */
+const titleLetters=[...'NUSRET'].map(c=>{const s=document.createElement('span');s.textContent=c;$('title').appendChild(s);return s});
+
+/* ---------- scene 6: mine horns ---------- */
+for(let i=0;i<8;i++){const g=svgEl('g',{transform:`rotate(${i*45})`},$('horns'));
+  svgEl('rect',{x:-9,y:-92,width:18,height:34,rx:5,fill:'#2a323b',stroke:'#000','stroke-width':2},g);
+  svgEl('circle',{cx:0,cy:-92,r:10,fill:'#3a444f',stroke:'#000','stroke-width':2},g);}
+
+/* ---------- scene 11: waving flag ---------- */
+const FLAG='data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><rect width="1200" height="800" fill="#e30a17"/><circle cx="425" cy="400" r="200" fill="#fff"/><circle cx="475" cy="400" r="160" fill="#e30a17"/><path fill="#fff" d="M583.334 400 764.235 458.779 652.431 304.894V495.106L764.235 341.221z"/></svg>`);
+const NSTRIP=45,SW=900/NSTRIP;
+const strips=[...Array(NSTRIP)].map((_,i)=>{const d=document.createElement('div');d.className='strip';
+  d.style.left=(i*SW)+'px';d.style.width=(SW+1)+'px';d.style.backgroundImage=`url("${FLAG}")`;d.style.backgroundPosition=`${-i*SW}px 0`;$('flag').appendChild(d);return d});
+
+/* ---------- grain ---------- */
+$('grain').style.backgroundImage='url("data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>`)+'")';
+
+/* ---------- MAP ---------- */
+const map=$('map'),msvg=$('mapsvg');
+function smooth(pts){let d=`M${pts[0]}`;for(let i=0;i<pts.length-1;i++){const p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||p2;
+  d+=` C${p1[0]+(p2[0]-p0[0])/6},${p1[1]+(p2[1]-p0[1])/6} ${p2[0]-(p3[0]-p1[0])/6},${p2[1]-(p3[1]-p1[1])/6} ${p2}`}return d}
+const LEFT=[[-600,170],[0,170],[260,190],[330,320],[360,520],[420,700],[470,850],[490,930],[470,1050],[400,1200],[330,1400],[270,1600],[200,1760],[120,1840],[0,1860],[-600,1870]];
+const RIGHT=[[1680,140],[1080,140],[800,160],[690,300],[650,500],[640,700],[610,860],[600,930],[640,1050],[700,1160],[800,1230],[860,1330],[850,1450],[760,1540],[720,1640],[760,1760],[880,1830],[1080,1850],[1680,1860]];
+const defs=svgEl('defs',{},msvg);
+defs.innerHTML=`<linearGradient id="seaG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#10304a"/><stop offset="1" stop-color="#0a1d2b"/></linearGradient>
+<linearGradient id="landG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2d3527"/><stop offset="1" stop-color="#1f261d"/></linearGradient>`;
+svgEl('rect',{x:-600,y:-800,width:2280,height:3200,fill:'url(#seaG)'},msvg);
+const grid=svgEl('g',{stroke:'rgba(232,195,122,.07)','stroke-width':2},msvg);
+for(let x=-600;x<=1680;x+=180)svgEl('line',{x1:x,y1:-800,x2:x,y2:2400},grid);
+for(let y=-800;y<=2400;y+=180)svgEl('line',{x1:-600,y1:y,x2:1680,y2:y},grid);
+const lands=[LEFT,RIGHT].map(p=>svgEl('path',{d:smooth(p)+' Z',fill:'url(#landG)',opacity:0},msvg));
+const coasts=[LEFT,RIGHT].map(p=>svgEl('path',{d:smooth(p),fill:'none',stroke:'#e8c37a','stroke-width':4,pathLength:1,'stroke-dasharray':1,'stroke-dashoffset':1},msvg));
+const labels=svgEl('g',{'font-family':'Inter,Arial,sans-serif','font-weight':700,fill:'#e8c37a',opacity:0},msvg);
+labels.innerHTML=`
+<text x="540" y="60" text-anchor="middle" font-size="46" letter-spacing="8">▲ İSTANBUL</text>
+<text x="540" y="118" text-anchor="middle" font-size="26" letter-spacing="6" fill="#9fb3c4">MARMARA DENİZİ</text>
+<text transform="translate(240,1020) rotate(-78)" text-anchor="middle" font-size="30" letter-spacing="10" fill="#c9b78f">GELİBOLU YARIMADASI</text>
+<text transform="translate(860,640) rotate(84)" text-anchor="middle" font-size="30" letter-spacing="10" fill="#c9b78f">ANADOLU</text>
+<circle cx="632" cy="925" r="9" fill="#e8c37a"/><text x="652" y="936" font-size="32">Çanakkale</text>
+<text x="975" y="1350" text-anchor="middle" font-size="30">Karanlık</text><text x="975" y="1388" text-anchor="middle" font-size="30">Liman</text>
+<text x="470" y="1810" text-anchor="middle" font-size="30" letter-spacing="8" fill="#9fb3c4">EGE DENİZİ</text>
+<text transform="translate(440,1300) rotate(-80)" text-anchor="middle" font-size="22" letter-spacing="9" fill="#7f97ab">ÇANAKKALE BOĞAZI</text>`;
+// enemy route arrow
+const arrowD='M500 1880 C 520 1500, 560 1150, 545 930 S 470 500, 528 150';
+const arrow=svgEl('path',{d:arrowD,fill:'none',stroke:'#e3352b','stroke-width':12,'stroke-linecap':'round',pathLength:1,'stroke-dasharray':1,'stroke-dashoffset':1},msvg);
+const arrowHead=svgEl('polygon',{points:'0,-34 24,8 -24,8',fill:'#e3352b',opacity:0},msvg);
+{const L=arrow.getTotalLength(),a=arrow.getPointAtLength(L),b=arrow.getPointAtLength(L-20);
+ arrowHead.setAttribute('transform',`translate(${a.x},${a.y}) rotate(${Math.atan2(a.x-b.x,-(a.y-b.y))*180/Math.PI})`)}
+const fleetLabel=svgEl('text',{x:700,y:1620,'text-anchor':'start','font-family':'Inter,Arial,sans-serif','font-weight':700,'font-size':30,'letter-spacing':4,fill:'#ff6a5e',opacity:0},msvg);
+fleetLabel.textContent='DÜŞMAN DONANMASI';
+// mines (26) along Erenköy / Karanlık Liman, parallel to the Asian shore
+const MP=[[705,1200],[815,1345],[690,1530]];
+const mines=[...Array(26)].map((_,i)=>{const u=i/25,a=(1-u)*(1-u),b=2*u*(1-u),c=u*u;
+  const x=a*MP[0][0]+b*MP[1][0]+c*MP[2][0],y=a*MP[0][1]+b*MP[1][1]+c*MP[2][1];
+  const rip=svgEl('circle',{cx:x,cy:y,r:0,fill:'none',stroke:'#e8c37a','stroke-width':3,opacity:0},msvg);
+  const g=svgEl('g',{opacity:0},msvg);
+  svgEl('circle',{cx:x,cy:y,r:6,fill:'#0b0f14',stroke:'#e8c37a','stroke-width':2.5},g);
+  return {x,y,g,rip,t:26.0+i*0.154}});
+// ships
+const SHIP='M0,-34 C9,-20 10,10 8,30 L-8,30 C-10,10 -9,-20 0,-34Z';
+function ship(fill){const g=svgEl('g',{opacity:0},msvg);svgEl('path',{d:SHIP,fill,stroke:'#071019','stroke-width':3},g);
+  svgEl('rect',{x:-4,y:-8,width:8,height:16,fill:'#071019',opacity:.5},g);return g}
+const BX=[470,520,570,495,545,520],BY=[1650,1690,1660,1760,1740,1830];
+const ships=BX.map(()=>ship('#b9c3cc'));
+const nusMap=ship('#e8c37a');
+const HITS=[{ship:0,mine:12,t:40.4},{ship:2,mine:18,t:41.1},{ship:3,mine:7,t:41.8}];
+const SX=[520,560,500,545,515,555],SY=[1980,2060,2140,2220,2300,2380];
+const KF=SX.map((x,i)=>{
+  const h=HITS.find(h=>h.ship===i);
+  if(h){const m=mines[h.mine];return [[37,x,SY[i]],[39.2+HITS.indexOf(h)*.35,x+10,1600],[h.t,m.x-30,m.y+14]]}
+  const k=[1,4,5].indexOf(i),ty=1450+k*95,tt=41.4+k*.2;
+  return [[37,x,SY[i]],[tt,x,ty],[tt+.5,x+40,ty-28],[tt+.9,x+72,ty+20],[tt+1.3,x+80,ty+90],[44.9,x+60,2200]];
+});
+const NUSKF=[[24.6,590,1000],[26.0,mines[0].x-24,mines[0].y-8],...mines.slice(1).map(m=>[m.t,m.x-24,m.y]),[30.5,650,1540],[31.9,590,1050]];
+function track(kf,t){let k=0;while(k<kf.length-2&&t>=kf[k+1][0])k++;const A=kf[k],B=kf[k+1],p=clamp((t-A[0])/(B[0]-A[0]));
+  return {x:lerp(A[1],B[1],p),y:lerp(A[2],B[2],p),a:Math.atan2(B[1]-A[1],-(B[2]-A[2]))*180/Math.PI}}
+const booms=HITS.map(h=>{const m=mines[h.mine],g=svgEl('g',{},msvg);
+  return {h,m,flash:svgEl('circle',{cx:m.x,cy:m.y,r:0,fill:'#ffb347',opacity:0},g),
+    core:svgEl('circle',{cx:m.x,cy:m.y,r:0,fill:'#fff6d8',opacity:0},g),
+    ring:svgEl('circle',{cx:m.x,cy:m.y,r:0,fill:'none',stroke:'#ff7a3d','stroke-width':6,opacity:0},g)}});
+
+const WIN=[[10,17.5],[24.5,33],[37,45]];
+const CAM=[{s:.76,fx:540,fy:1000,tx:540,ty:1240},{s:1.55,fx:740,fy:1350,tx:540,ty:1230},{s:1.2,fx:640,fy:1380,tx:540,ty:1230}];
+
+function renderMap(t){
+  let a=0,k=-1;WIN.forEach((w,i)=>{if(t>=w[0]&&t<w[1]){a=sceneAlpha(t,w[0],w[1]);k=i}});
+  show(map,a);if(k<0)return;
+  const c=CAM[k],s=c.s*(1+0.05*prog(t,WIN[k][0],WIN[k][1]-WIN[k][0]));
+  let sx=0,sy=0;
+  if(k===2)HITS.forEach(h=>{if(t>h.t){const d=t-h.t,amp=18*Math.exp(-d*4);sx+=amp*Math.sin(d*60);sy+=amp*Math.cos(d*47)}});
+  map.style.transform=`translate(${c.tx-c.fx*s+sx}px,${c.ty-c.fy*s+sy}px) scale(${s})`;
+
+  const pc=E.inOut(prog(t,10.0,1.8));coasts.forEach(p=>p.setAttribute('stroke-dashoffset',1-pc));
+  lands.forEach(p=>p.setAttribute('opacity',prog(t,10.4,1.2)));
+  labels.setAttribute('opacity',prog(t,11.0,.8));
+  // window 1: route + fleet
+  const pa=E.inOut(prog(t,12.2,2.0));
+  arrow.setAttribute('stroke-dashoffset',1-pa);arrow.setAttribute('opacity',k===0?1:0);
+  arrowHead.setAttribute('opacity',k===0&&pa>.97?1:0);
+  fleetLabel.setAttribute('opacity',k===0?prog(t,13.4,.6):0);
+  ships.forEach((g,i)=>{
+    let x,y,ang=0,o=0,sc=1.3;
+    if(k===0){x=BX[i];y=BY[i]-60*prog(t,10,7.5);o=prog(t,12.8+i*.1,.6)}
+    else if(k===2){const p=track(KF[i],t);x=p.x;y=p.y;ang=p.a;o=1;
+      const h=HITS.find(h=>h.ship===i);
+      if(h&&t>h.t){const q=prog(t,h.t+.2,1.4);o=1-q;sc=1.3*(1-.35*q);ang+=28*q}}
+    g.setAttribute('opacity',o);
+    if(o>0)g.setAttribute('transform',`translate(${x},${y}) rotate(${ang}) scale(${sc})`);
+  });
+  // window 2: Nusret lays 26 mines
+  if(k===1){const p=track(NUSKF,t);nusMap.setAttribute('opacity',prog(t,24.6,.5));
+    nusMap.setAttribute('transform',`translate(${p.x},${p.y}) rotate(${p.a}) scale(1.1)`)}
+  else nusMap.setAttribute('opacity',0);
+  mines.forEach((m,i)=>{
+    const hit=HITS.find(h=>h.mine===i);
+    let o=prog(t,m.t,.25);if(hit&&t>=hit.t)o=0;
+    m.g.setAttribute('opacity',o);
+    const s=1+.8*(1-E.out(prog(t,m.t,.35)));m.g.setAttribute('transform',`translate(${m.x*(1-s)},${m.y*(1-s)}) scale(${s})`);
+    const r=prog(t,m.t,.7);m.rip.setAttribute('r',8+r*34);m.rip.setAttribute('opacity',r>0&&r<1?1-r:0);
+  });
+  booms.forEach(b=>{const q=prog(t,b.h.t,.7),q2=prog(t,b.h.t,1.3),on=t>=b.h.t;
+    b.flash.setAttribute('r',10+E.out(q)*95);b.flash.setAttribute('opacity',on?(1-q)*.9:0);
+    b.core.setAttribute('r',6+E.out(q)*40);b.core.setAttribute('opacity',on?(1-q):0);
+    b.ring.setAttribute('r',10+E.out(q2)*180);b.ring.setAttribute('opacity',on?1-q2:0)});
+}
+
+const SC={s1:[0,6.5],s2:[6.5,10],s3:[10,17.5],s4:[17.5,24.5],s5:[24.5,33],s6:[33,37],s7:[37,45],s8:[45,52.5],s9:[52.5,58.5],s10:[58.5,62],s11:[62,68]};
+
+function render(t){
+  for(const id in SC)show($(id),sceneAlpha(t,...SC[id]));
+  renderMap(t);
+  capRender(t);
+
+  // 1 — big fleet vs a tiny ship
+  $('s1').style.transform=`scale(${1+.03*t/6.5})`;
+  const dim=prog(t,2.6,1.0);
+  ['w0','w1','w2'].forEach((id,j)=>{const p=E.out(prog(t,.2+j*.25,2.4));const el=$(id);
+    el.style.transform=`translateX(${(1-p)*(j===1?-600:700)}px)`;
+    el.style.opacity=clamp(prog(t,.2+j*.25,.8))*(1-.72*dim);el.style.filter=`blur(${dim*5}px)`});
+  {const p=E.out(prog(t,3.2,1.4));$('n1wrap').style.opacity=p;$('n1wrap').style.transform=`translateY(${(1-p)*70+Math.sin(t*1.6)*4}px)`}
+
+  // 2 — 1915
+  $('s2').style.transform=`scale(${1+.05*prog(t,6.5,3.5)})`;
+  up($('yil'),E.out(prog(t,6.8,.6)),30);
+  yearDigits.forEach((d,i)=>{const p=E.out(prog(t,7.0+i*.12,.75));d.style.opacity=p;d.style.transform=`translateY(${(1-p)*150}px)`;d.style.filter=p<1?`blur(${(1-p)*14}px)`:'none'});
+  $('rule').style.transform=`scaleX(${E.out(prog(t,7.7,.9))})`;
+
+  // 4 — NUSRET
+  $('rays').style.opacity=prog(t,20.2,1.2)*.9;$('rays').style.transform=`rotate(${t*5}deg)`;
+  titleLetters.forEach((l,i)=>{const p=prog(t,20.4+i*.08,.6),e=E.back(p);l.style.opacity=clamp(p*2);l.style.transform=`translateY(${(1-e)*90}px) scale(${1.3-.3*E.out(p)})`});
+  $('shine').style.opacity=t>21.3?1:0;$('shine').style.backgroundPosition=`${lerp(100,-20,E.inOut(prog(t,21.4,1.6)))}% 0`;
+  up($('subtitle'),E.out(prog(t,21.1,.7)),30);
+  {const p=E.out(prog(t,19.9,2.2));$('n4').style.transform=`translateX(${(1-p)*-1000}px) translateY(${Math.sin(t*1.4)*5}px)`}
+
+  // 5 — counter
+  {$('counter').style.opacity=prog(t,25.5,.5);$('cnum').textContent=clamp(Math.floor((t-26.0)/.154)+1,0,26)}
+
+  // 6 — mine
+  {$('mine').style.transform=`rotate(${t*14}deg) scale(${1+.03*Math.sin(t*3)})`;
+   const s=t>35.2?22*Math.exp(-(t-35.2)*4.5):0;
+   $('s6').style.transform=`translate(${s*Math.sin(t*70)}px,${s*Math.cos(t*53)}px)`;
+   $('glow').style.opacity=.5+.25*Math.sin(t*4)+(t>35.2?.5*Math.exp(-(t-35.2)*3):0)}
+
+  // 7 — stamp
+  {const p=prog(t,37.7,.5);$('stamp').style.opacity=clamp(p*2);$('stamp').style.transform=`scale(${1.6-.6*E.out(p)}) rotate(-3deg)`}
+
+  // 8 — dawn
+  $('sun').style.top=lerp(1180,1010,E.out(prog(t,45,7)))+'px';
+  $('n8').style.transform=`translateY(${Math.sin(t*1.5)*4}px)`;
+  cap8a.el.style.opacity=1-prog(t,47.9,.4);
+
+  // 9 — heartbeat
+  {const beat=b=>Math.exp(-Math.pow((t-b)*7,2));$('heart').style.opacity=.25+.1*Math.sin(t*2)+.6*(beat(56.3)+beat(56.85))}
+
+  // 10
+  up($('u1'),E.out(prog(t,58.9,.8)),40);up($('u2'),E.out(prog(t,59.7,.9)),40);
+  $('u1').style.letterSpacing=$('u2').style.letterSpacing=(prog(t,58.5,3.5)*.04)+'em';
+
+  // 11 — flag
+  {const p=E.out(prog(t,62.2,1.0));$('flag').style.opacity=p;$('pole').style.opacity=p;$('flag').style.transform=`translateY(${(1-p)*60}px)`;
+   strips.forEach((s,i)=>{const f=i/NSTRIP,ph=t*4.2-i*.26;
+     s.style.transform=`translateY(${Math.sin(ph)*18*f}px)`;s.style.filter=`brightness(${1+Math.cos(ph)*.16*(0.3+f)})`});
+   ['f1','f2'].forEach((id,i)=>{const q=prog(t,62.9+i*.45,.7),e=E.back(q);$(id).style.opacity=clamp(q*2);$(id).style.transform=`scale(${.7+.3*e})`})}
+
+  // grain
+  {const g=Math.floor(t*12);$('grain').style.transform=`translate(${(g*73)%300-150}px,${(g*151)%300-150}px)`}
+}
+
+window.DURATION=DURATION;window.renderAt=render;
+const q=new URLSearchParams(location.search);
+if(q.has('t'))render(parseFloat(q.get('t')));
+else{let t0=null;const loop=now=>{if(t0===null)t0=now;render(((now-t0)/1000)%DURATION);requestAnimationFrame(loop)};requestAnimationFrame(loop)}
+</script>
+</body>
+</html>

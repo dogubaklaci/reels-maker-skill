@@ -1,0 +1,6 @@
+piper-tts
+soundfile
+numpy
+scipy
+pillow
+playwright
